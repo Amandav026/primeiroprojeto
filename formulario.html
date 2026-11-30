@@ -12,7 +12,7 @@
 <body><style> body { background-color: beige; } </style>
 <h1>Formulário de Ofertas do Livro de Receitas</h1>
 <p>Preencha o formulário abaixo para receber ofertas exclusivas e comprar livros de receitas.</p>
-<form>
+<form action="processar_formulario.php" method="POST">
     <label for="nome">Nome:</label>
     <input type="text" name="nome" placeholder="Digite seu nome" required>
     <br><br>
@@ -30,8 +30,26 @@
     <label for="senha">Senha:</label>
     <input type="password" name="senha" placeholder="Digite sua senha" required>
     <br><br>
+    <label for="receber_ofertas">Deseja receber ofertas e atualizações?</label>
+    <br>
+    <input type="radio" name="receber_ofertas" value="sim" required> Sim, desejo receber ofertas e atualizações.
+    <input type="radio" name="receber_ofertas" value="não"> Não, não desejo receber ofertas e atualizações.
+    <br><br>
+    <input type="checkbox" name="termos" required> Eu li e aceito os <a href="termos.html">termos e condições</a>.
+    <br><br>
+    <select name="forma_pagamento" required>
+        <option selected disabled value="">Selecione a forma de pagamento</option>
+        <option value="cartao_credito">Cartão de Crédito</option>
+        <option value="boleto">Boleto Bancário</option>
+        <option value="pix">PIX</option>
+    </select>
+    <br><br>
+    <h2>Informações Adicionais</h2>
+    <textarea name="informacoes_adicionais" rows="4" cols="50" placeholder="Digite suas informações adicionais aqui..."></textarea>
+    <br><br>
     <input type="submit" value="Enviar">
     <br><br>
+    
 </form>
     
 <br>
